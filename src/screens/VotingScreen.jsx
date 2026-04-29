@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useGameStore, SCREENS } from '../store/gameStore';
+import { sfx } from '../sound/audioEngine';
 
 export default function VotingScreen() {
   const { roles, votes, castVote, submitVotes, language, goTo } = useGameStore();
@@ -16,6 +17,7 @@ export default function VotingScreen() {
 
   const confirmVote = () => {
     if (selectedTarget === null) return;
+    sfx.vote();
     castVote(voter.id, selectedTarget);
     if (voterIndex + 1 >= totalVoters) {
       setPhase('done');

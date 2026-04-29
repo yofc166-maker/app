@@ -16,6 +16,8 @@ export const SCREENS = {
   GAME:        'game',
   VOTING:      'voting',
   RESULTS:     'results',
+  ONLINE:      'online',
+  RULES:       'rules',
 };
 
 // ─── UTILS ───────────────────────────────────────────────────────────────────

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useGameStore, GAME_MODES } from '../store/gameStore';
 import { CATEGORY_MAP } from '../data/wordPacks';
+import { sfx } from '../sound/audioEngine';
 
 const CIRCUMFERENCE = 2 * Math.PI * 45; // radius=45
 
@@ -35,8 +36,10 @@ export default function GameScreen() {
           clearInterval(intervalRef.current);
           setRunning(false);
           setPhase('done');
+          sfx.imposter();
           return 0;
         }
+        if (prev <= 10) sfx.tick();
         return prev - 1;
       });
     }, 1000);

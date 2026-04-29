@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useGameStore } from '../store/gameStore';
+import { sfx } from '../sound/audioEngine';
 
 function Confetti() {
   const COLORS = ['#DC143C', '#FFB300', '#FF6700', '#2E7D32', '#1565C0', '#fff'];
@@ -46,6 +47,13 @@ export default function ResultsScreen() {
   const imposters = roles.filter(p => p.isImposter);
   const innocents = roles.filter(p => !p.isImposter);
   const showConfetti = gameOver && !impostersWon;
+
+  useEffect(() => {
+    if (gameOver) {
+      if (impostersWon) sfx.lose();
+      else sfx.win();
+    }
+  }, [gameOver, impostersWon]);
 
   // Tally votes for display
   const tally = {};

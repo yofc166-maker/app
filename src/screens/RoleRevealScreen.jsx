@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useGameStore, GAME_MODES } from '../store/gameStore';
 import { CATEGORY_MAP } from '../data/wordPacks';
+import { sfx } from '../sound/audioEngine';
 
 export default function RoleRevealScreen() {
   const {
@@ -20,10 +21,13 @@ export default function RoleRevealScreen() {
     if (!coverTapped) {
       setCoverTapped(true);
       flipCard();
+      if (player.isImposter) sfx.imposter();
+      else sfx.reveal();
     }
   };
 
   const handleNext = () => {
+    sfx.tap();
     setCoverTapped(false);
     nextReveal();
   };

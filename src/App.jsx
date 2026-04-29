@@ -5,6 +5,8 @@ import RoleRevealScreen from './screens/RoleRevealScreen';
 import GameScreen from './screens/GameScreen';
 import VotingScreen from './screens/VotingScreen';
 import ResultsScreen from './screens/ResultsScreen';
+import OnlineScreen from './screens/OnlineScreen';
+import RulesScreen from './screens/RulesScreen';
 
 export default function App() {
   const screen = useGameStore(s => s.screen);
@@ -16,6 +18,8 @@ export default function App() {
     [SCREENS.GAME]:        <GameScreen />,
     [SCREENS.VOTING]:      <VotingScreen />,
     [SCREENS.RESULTS]:     <ResultsScreen />,
+    [SCREENS.ONLINE]:      <OnlineScreen />,
+    [SCREENS.RULES]:       <RulesScreen />,
   };
 
   return screenMap[screen] ?? <HomeScreen />;

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useGameStore, GAME_MODES, SCREENS } from '../store/gameStore';
 import { CATEGORIES } from '../data/wordPacks';
+import { sfx } from '../sound/audioEngine';
+import LanguageBadge from '../components/LanguageBadge';
 
 const MODE_INFO = {
   [GAME_MODES.CLASSIC]: {
@@ -79,6 +81,7 @@ export default function SetupScreen() {
   const canStart = names.every(n => n.trim().length > 0) && selectedCategories.length > 0;
 
   const handleStart = () => {
+    sfx.navigate();
     setPlayers(names.map(n => n.trim()));
     startGame();
   };
@@ -94,13 +97,14 @@ export default function SetupScreen() {
 
       {/* Header */}
       <div className="flex items-center gap-3 px-5 pt-8 pb-4">
-        <button className="btn-ghost px-3 py-2 text-lg" onClick={() => goTo(SCREENS.HOME)}>←</button>
+        <button className="btn-ghost px-3 py-2 text-lg" onClick={() => { sfx.navigate(); goTo(SCREENS.HOME); }}>←</button>
         <div>
           <h2 className="text-white font-bold text-xl font-nepali">
             {np ? 'खेल सेटअप' : 'Game Setup'}
           </h2>
           <p className="text-white/40 text-sm">{np ? 'सबै भर्नुस्' : 'Fill in all fields'}</p>
         </div>
+        <div className="ml-auto"><LanguageBadge /></div>
       </div>
 
       {/* Tab bar */}

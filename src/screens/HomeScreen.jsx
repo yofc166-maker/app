@@ -1,4 +1,6 @@
 import { useGameStore, SCREENS } from '../store/gameStore';
+import { sfx } from '../sound/audioEngine';
+import LanguageBadge from '../components/LanguageBadge';
 
 const TAGLINES_NP = [
   'को हो इम्पोस्टर? 👀',
@@ -16,12 +18,7 @@ export default function HomeScreen() {
 
       {/* Language toggle */}
       <div className="w-full flex justify-end">
-        <button
-          className="btn-ghost text-sm px-4 py-2"
-          onClick={() => setLanguage(language === 'np' ? 'en' : 'np')}
-        >
-          {language === 'np' ? 'EN' : 'नेपाली'}
-        </button>
+        <LanguageBadge />
       </div>
 
       {/* Logo area */}
@@ -77,12 +74,18 @@ export default function HomeScreen() {
           ))}
         </div>
 
-        <button className="btn-primary text-xl py-5" onClick={() => goTo(SCREENS.SETUP)}>
+        <button className="btn-primary text-xl py-5"
+          onClick={() => { sfx.navigate(); goTo(SCREENS.SETUP); }}>
           {language === 'np' ? '🎮  खेल शुरू गर्नुस्' : '🎮  Start Game'}
         </button>
 
-        <button className="btn-ghost" onClick={() => goTo(SCREENS.SETUP)}>
-          {language === 'np' ? '⚙️  सेटिङ र नियमहरू' : '⚙️  Settings & Rules'}
+        <button className="btn-saffron py-4 text-base"
+          onClick={() => { sfx.navigate(); goTo(SCREENS.ONLINE); }}>
+          {language === 'np' ? '🌐  अनलाइन खेल' : '🌐  Play Online'}
+        </button>
+
+        <button className="btn-ghost" onClick={() => { sfx.navigate(); goTo(SCREENS.RULES); }}>
+          {language === 'np' ? '📖  नियमहरू' : '📖  How to Play'}
         </button>
       </div>
 
