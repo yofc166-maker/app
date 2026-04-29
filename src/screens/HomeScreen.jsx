@@ -1,0 +1,95 @@
+import { useGameStore, SCREENS } from '../store/gameStore';
+
+const TAGLINES_NP = [
+  'को हो इम्पोस्टर? 👀',
+  'साथीलाई पत्ता लगाउ! 🕵️',
+  'झुट बोल्नेलाई समात! 🎯',
+  'खेल शुरू गर, मज्जा लिऊ! 🎉',
+];
+
+export default function HomeScreen() {
+  const { goTo, language, setLanguage } = useGameStore();
+  const tagline = TAGLINES_NP[Math.floor(Date.now() / 10000) % TAGLINES_NP.length];
+
+  return (
+    <div className="pattern-bg min-h-screen flex flex-col items-center justify-between px-6 py-10">
+
+      {/* Language toggle */}
+      <div className="w-full flex justify-end">
+        <button
+          className="btn-ghost text-sm px-4 py-2"
+          onClick={() => setLanguage(language === 'np' ? 'en' : 'np')}
+        >
+          {language === 'np' ? 'EN' : 'नेपाली'}
+        </button>
+      </div>
+
+      {/* Logo area */}
+      <div className="flex flex-col items-center gap-6 mt-4">
+        {/* Mandala icon */}
+        <div className="relative animate-float">
+          <div className="w-32 h-32 rounded-full animate-pulse-glow flex items-center justify-center"
+            style={{ background: 'linear-gradient(135deg, #DC143C, #8B0000)' }}>
+            <span className="text-6xl">🕵️</span>
+          </div>
+          {/* Decorative dots */}
+          <div className="absolute -top-2 -right-2 w-6 h-6 rounded-full"
+            style={{ background: '#FFB300' }} />
+          <div className="absolute -bottom-1 -left-3 w-4 h-4 rounded-full"
+            style={{ background: '#FF6700' }} />
+        </div>
+
+        {/* App name */}
+        <div className="text-center">
+          <h1 className="font-nepali text-5xl font-bold gradient-text leading-tight">
+            को हो इम्पोस्टर?
+          </h1>
+          <p className="text-white/50 mt-1 text-base font-nepali">
+            नेपाली पार्टी खेल
+          </p>
+        </div>
+
+        {/* Tagline chip */}
+        <div className="animate-slide-down px-5 py-2 rounded-full text-sm font-nepali"
+          style={{
+            background: 'rgba(255,179,0,0.15)',
+            border: '1px solid rgba(255,179,0,0.3)',
+            color: '#FFB300',
+          }}>
+          {tagline}
+        </div>
+      </div>
+
+      {/* Main CTAs */}
+      <div className="w-full flex flex-col gap-4 animate-slide-up">
+
+        {/* Stats row */}
+        <div className="grid grid-cols-3 gap-3 mb-2">
+          {[
+            { label: language === 'np' ? 'श्रेणी' : 'Categories', val: '7+' },
+            { label: language === 'np' ? 'शब्द' : 'Words', val: '140+' },
+            { label: language === 'np' ? 'मोड' : 'Modes', val: '3' },
+          ].map(({ label, val }) => (
+            <div key={label} className="gradient-bg-card rounded-2xl p-3 text-center">
+              <div className="text-2xl font-bold" style={{ color: '#FFB300' }}>{val}</div>
+              <div className="text-white/50 text-xs mt-1">{label}</div>
+            </div>
+          ))}
+        </div>
+
+        <button className="btn-primary text-xl py-5" onClick={() => goTo(SCREENS.SETUP)}>
+          {language === 'np' ? '🎮  खेल शुरू गर्नुस्' : '🎮  Start Game'}
+        </button>
+
+        <button className="btn-ghost" onClick={() => goTo(SCREENS.SETUP)}>
+          {language === 'np' ? '⚙️  सेटिङ र नियमहरू' : '⚙️  Settings & Rules'}
+        </button>
+      </div>
+
+      {/* Footer */}
+      <p className="text-white/20 text-xs mt-8 font-nepali text-center">
+        नेपाली संस्कृतिमा आधारित खेल 🇳🇵
+      </p>
+    </div>
+  );
+}
