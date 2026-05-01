@@ -162,12 +162,15 @@ function playTick(vol = 0.15) {
 
 // ── Public API ────────────────────────────────────────────────────────────────
 export const sfx = {
-  tap:      () => playPluck(660, 0.15),
-  reveal:   () => { playMadal(0.5); setTimeout(() => playBell(880, 0.2), 80); },
-  imposter: () => { playMadal(0.8); setTimeout(() => playMadal(0.5), 150); },
-  vote:     () => playSnap(0.35),
-  win:      () => { setTimeout(() => playFanfare(true), 100); },
-  lose:     () => { setTimeout(() => playFanfare(false), 100); },
-  tick:     () => playTick(),
-  navigate: () => playPluck(440, 0.12),
+  tap:         () => playPluck(660, 0.15),
+  reveal:      () => { playMadal(0.5); setTimeout(() => playBell(880, 0.2), 80); },
+  imposter:    () => { playMadal(0.8); setTimeout(() => playMadal(0.5), 150); },
+  vote:        () => playSnap(0.35),
+  win:         () => { setTimeout(() => playFanfare(true), 100); },
+  lose:        () => { setTimeout(() => playFanfare(false), 100); },
+  tick:        () => playTick(),
+  navigate:    () => playPluck(440, 0.12),
+  micStart:    () => { playBell(660, 0.2); setTimeout(() => playBell(880, 0.15), 180); },
+  micStop:     () => playBell(440, 0.2),
+  voiceTurnDone: () => { playMadal(0.4); setTimeout(() => playPluck(550, 0.2), 100); },
 };

@@ -26,6 +26,13 @@ const MODE_INFO = {
     descEn: 'Imposter gets related word',
     icon: '🧠',
   },
+  [GAME_MODES.VOICE]: {
+    label: 'भ्वाइस मोड',
+    labelEn: 'Voice Mode',
+    desc: 'आवाजले सुराग दिनुस्',
+    descEn: 'Speak your clues aloud',
+    icon: '🎤',
+  },
 };
 
 export default function SetupScreen() {
@@ -36,12 +43,12 @@ export default function SetupScreen() {
     selectedCategories, toggleCategory,
     timerEnabled, setTimerEnabled, timerSeconds, setTimerSeconds,
     customWords, setCustomWords,
+    voiceTurnDuration, setVoiceTurnDuration,
     goTo, startGame,
   } = useGameStore();
 
   const np = language === 'np';
 
-  // Local player name state
   const [names, setNames] = useState(() => {
     const base = [...players];
     while (base.length < playerCount) base.push('');
@@ -62,11 +69,7 @@ export default function SetupScreen() {
   };
 
   const handleName = (i, val) => {
-    setNames(prev => {
-      const next = [...prev];
-      next[i] = val;
-      return next;
-    });
+    setNames(prev => { const next = [...prev]; next[i] = val; return next; });
   };
 
   const addCustomWord = () => {
@@ -87,9 +90,9 @@ export default function SetupScreen() {
   };
 
   const TABS = [
-    { id: 'players', label: np ? 'खेलाडी' : 'Players', icon: '👤' },
-    { id: 'mode',    label: np ? 'मोड' : 'Mode',       icon: '🎮' },
-    { id: 'categories', label: np ? 'श्रेणी' : 'Category', icon: '📚' },
+    { id: 'players',    label: np ? 'खेलाडी' : 'Players',  icon: '👤' },
+    { id: 'mode',       label: np ? 'मोड' : 'Mode',         icon: '🎮' },
+    { id: 'categories', label: np ? 'श्रेणी' : 'Category',  icon: '📚' },
   ];
 
   return (
@@ -115,7 +118,9 @@ export default function SetupScreen() {
             onClick={() => setTab(t.id)}
             className="flex-1 py-2 px-2 rounded-xl text-xs font-semibold transition-all"
             style={{
-              background: tab === t.id ? 'linear-gradient(135deg,#DC143C,#FF6700)' : 'rgba(255,255,255,0.07)',
+              background: tab === t.id
+                ? 'linear-gradient(135deg, var(--color-primary-from), var(--color-secondary-from))'
+                : 'rgba(255,255,255,0.07)',
               color: tab === t.id ? 'white' : 'rgba(255,255,255,0.5)',
               border: tab === t.id ? 'none' : '1px solid rgba(255,255,255,0.1)',
             }}
@@ -131,28 +136,19 @@ export default function SetupScreen() {
         {/* ── PLAYERS TAB ── */}
         {tab === 'players' && (
           <div className="flex flex-col gap-4 animate-fade-in">
-
-            {/* Player count */}
             <div className="gradient-bg-card rounded-2xl p-4">
               <p className="text-white/70 text-sm mb-3 font-nepali">
                 {np ? 'खेलाडी संख्या' : 'Number of Players'}
               </p>
               <div className="flex items-center justify-between">
-                <button
-                  className="btn-ghost px-4 py-2 text-xl"
-                  onClick={() => updateCount(playerCount - 1)}
-                  disabled={playerCount <= 3}
-                >−</button>
+                <button className="btn-ghost px-4 py-2 text-xl"
+                  onClick={() => updateCount(playerCount - 1)} disabled={playerCount <= 3}>−</button>
                 <span className="text-4xl font-bold text-white">{playerCount}</span>
-                <button
-                  className="btn-ghost px-4 py-2 text-xl"
-                  onClick={() => updateCount(playerCount + 1)}
-                  disabled={playerCount >= 10}
-                >+</button>
+                <button className="btn-ghost px-4 py-2 text-xl"
+                  onClick={() => updateCount(playerCount + 1)} disabled={playerCount >= 10}>+</button>
               </div>
             </div>
 
-            {/* Name inputs */}
             <div className="flex flex-col gap-3">
               {names.map((name, i) => (
                 <div key={i} className="flex items-center gap-3">
@@ -183,9 +179,9 @@ export default function SetupScreen() {
                 className="gradient-bg-card rounded-2xl p-4 text-left transition-all"
                 style={{
                   border: mode === modeKey
-                    ? '2px solid #DC143C'
+                    ? '2px solid var(--color-primary-from)'
                     : '1px solid rgba(255,255,255,0.1)',
-                  boxShadow: mode === modeKey ? '0 0 20px rgba(220,20,60,0.3)' : 'none',
+                  boxShadow: mode === modeKey ? '0 0 20px var(--glow-primary)' : 'none',
                 }}
               >
                 <div className="flex items-center gap-3">
@@ -200,7 +196,7 @@ export default function SetupScreen() {
                   </div>
                   {mode === modeKey && (
                     <div className="w-6 h-6 rounded-full flex items-center justify-center"
-                      style={{ background: '#DC143C' }}>
+                      style={{ background: 'var(--color-primary-from)' }}>
                       <span className="text-white text-xs">✓</span>
                     </div>
                   )}
@@ -208,48 +204,83 @@ export default function SetupScreen() {
               </button>
             ))}
 
-            {/* Timer toggle */}
-            <div className="gradient-bg-card rounded-2xl p-4">
-              <div className="flex items-center justify-between mb-3">
-                <div>
-                  <p className="text-white font-semibold font-nepali">
-                    {np ? '⏱️  टाइमर' : '⏱️  Timer'}
-                  </p>
-                  <p className="text-white/40 text-xs font-nepali">
-                    {np ? 'प्रत्येक चक्करको समय' : 'Time per discussion round'}
-                  </p>
-                </div>
-                <div
-                  className={`toggle-switch ${timerEnabled ? 'on' : ''}`}
-                  onClick={() => setTimerEnabled(!timerEnabled)}
-                />
-              </div>
-              {timerEnabled && (
-                <div className="flex items-center gap-3">
-                  {[30, 60, 90, 120].map(s => (
+            {/* Voice mode duration picker — shown only when VOICE selected */}
+            {mode === GAME_MODES.VOICE && (
+              <div className="gradient-bg-card rounded-2xl p-4 animate-fade-in">
+                <p className="text-white font-semibold font-nepali mb-3">
+                  🎤 {np ? 'प्रति खेलाडी समय' : 'Time per player'}
+                </p>
+                <div className="flex gap-3">
+                  {[10, 15, 20, 30].map(s => (
                     <button
                       key={s}
-                      onClick={() => setTimerSeconds(s)}
-                      className="flex-1 py-2 rounded-xl text-sm font-semibold transition-all"
+                      onClick={() => setVoiceTurnDuration(s)}
+                      className="flex-1 py-2 rounded-xl text-sm font-semibold"
                       style={{
-                        background: timerSeconds === s ? 'linear-gradient(135deg,#DC143C,#FF6700)' : 'rgba(255,255,255,0.07)',
+                        background: voiceTurnDuration === s
+                          ? 'linear-gradient(135deg, var(--color-primary-from), var(--color-secondary-from))'
+                          : 'rgba(255,255,255,0.07)',
                         color: 'white',
-                        border: timerSeconds === s ? 'none' : '1px solid rgba(255,255,255,0.15)',
+                        border: voiceTurnDuration === s ? 'none' : '1px solid rgba(255,255,255,0.15)',
                       }}
                     >
                       {s}s
                     </button>
                   ))}
                 </div>
-              )}
-            </div>
+                <p className="text-white/30 text-xs mt-2 font-nepali">
+                  {np
+                    ? 'माइक्रोफोन अनुमति आवश्यक — Chrome ब्राउजर सिफारिस'
+                    : 'Mic permission required — Chrome browser recommended'}
+                </p>
+              </div>
+            )}
+
+            {/* Timer toggle (hidden in voice mode — timing is per-player) */}
+            {mode !== GAME_MODES.VOICE && (
+              <div className="gradient-bg-card rounded-2xl p-4">
+                <div className="flex items-center justify-between mb-3">
+                  <div>
+                    <p className="text-white font-semibold font-nepali">
+                      {np ? '⏱️  टाइमर' : '⏱️  Timer'}
+                    </p>
+                    <p className="text-white/40 text-xs font-nepali">
+                      {np ? 'प्रत्येक चक्करको समय' : 'Time per discussion round'}
+                    </p>
+                  </div>
+                  <div
+                    className={`toggle-switch ${timerEnabled ? 'on' : ''}`}
+                    onClick={() => setTimerEnabled(!timerEnabled)}
+                  />
+                </div>
+                {timerEnabled && (
+                  <div className="flex items-center gap-3">
+                    {[30, 60, 90, 120].map(s => (
+                      <button
+                        key={s}
+                        onClick={() => setTimerSeconds(s)}
+                        className="flex-1 py-2 rounded-xl text-sm font-semibold transition-all"
+                        style={{
+                          background: timerSeconds === s
+                            ? 'linear-gradient(135deg, var(--color-primary-from), var(--color-secondary-from))'
+                            : 'rgba(255,255,255,0.07)',
+                          color: 'white',
+                          border: timerSeconds === s ? 'none' : '1px solid rgba(255,255,255,0.15)',
+                        }}
+                      >
+                        {s}s
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         )}
 
         {/* ── CATEGORIES TAB ── */}
         {tab === 'categories' && (
           <div className="flex flex-col gap-4 animate-fade-in">
-
             <div className="flex flex-wrap gap-2">
               {CATEGORIES.filter(c => !c.isCustom).map(cat => (
                 <button
@@ -289,7 +320,7 @@ export default function SetupScreen() {
                 <button
                   onClick={addCustomWord}
                   className="px-4 py-2 rounded-xl font-bold text-white"
-                  style={{ background: 'linear-gradient(135deg,#DC143C,#FF6700)', minWidth: 60 }}
+                  style={{ background: 'linear-gradient(135deg, var(--color-primary-from), var(--color-secondary-from))', minWidth: 60 }}
                 >+</button>
               </div>
               {customWords.length > 0 && (
@@ -309,9 +340,7 @@ export default function SetupScreen() {
               {customWords.length > 0 && (
                 <button
                   className="mt-2 text-xs text-white/30"
-                  onClick={() => {
-                    if (!selectedCategories.includes('custom')) toggleCategory('custom');
-                  }}
+                  onClick={() => { if (!selectedCategories.includes('custom')) toggleCategory('custom'); }}
                 >
                   {selectedCategories.includes('custom')
                     ? (np ? '✅ कस्टम शब्द सक्रिय' : '✅ Custom words active')
@@ -326,13 +355,16 @@ export default function SetupScreen() {
 
       {/* Sticky start button */}
       <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] px-5 pb-8 pt-4"
-        style={{ background: 'linear-gradient(to top, #0d0005 60%, transparent)' }}>
+        style={{ background: 'linear-gradient(to top, var(--bg-base) 60%, transparent)' }}>
         <button
           className="btn-primary text-lg py-5"
           onClick={handleStart}
           disabled={!canStart}
         >
-          {np ? '🎮  खेल शुरू गर्नुस्' : '🎮  Start Game'}
+          {mode === GAME_MODES.VOICE
+            ? (np ? '🎤  भ्वाइस खेल शुरू गर्नुस्' : '🎤  Start Voice Game')
+            : (np ? '🎮  खेल शुरू गर्नुस्' : '🎮  Start Game')
+          }
         </button>
         {!canStart && (
           <p className="text-center text-white/30 text-xs mt-2 font-nepali">
