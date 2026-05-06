@@ -2,6 +2,25 @@
 
 @import "tailwindcss";
 
+/* ─── DEFAULT THEME VARIABLES (Classic / Crimson) ──────────────────────────
+   These defaults must match THEMES.default.vars in src/themes/themeConfig.js.
+   Setting them here prevents a flash of incorrect styles before App.jsx
+   applies the stored theme via useEffect.
+   ───────────────────────────────────────────────────────────────────────── */
+:root {
+  --color-primary-from:   #DC143C;
+  --color-primary-to:     #8B0000;
+  --color-secondary-from: #FF6700;
+  --color-secondary-to:   #FFB300;
+  --color-accent:         #FFB300;
+  --bg-base:              #0d0005;
+  --bg-radial-1:          rgba(220,20,60,0.12);
+  --bg-radial-2:          rgba(255,103,0,0.08);
+  --bg-radial-3:          rgba(255,179,0,0.05);
+  --glow-primary:         rgba(220,20,60,0.5);
+  --card-border:          rgba(255,255,255,0.10);
+}
+
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
@@ -10,7 +29,7 @@
 html, body {
   margin: 0;
   padding: 0;
-  background: #0d0005;
+  background: var(--bg-base);
   overscroll-behavior: none;
   touch-action: manipulation;
   font-family: 'Poppins', sans-serif;
@@ -36,8 +55,12 @@ html, body {
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(220,20,60,0.5), 0 0 40px rgba(220,20,60,0.2); }
-  50% { box-shadow: 0 0 40px rgba(220,20,60,0.8), 0 0 80px rgba(220,20,60,0.4); }
+  0%, 100% {
+    box-shadow: 0 0 20px var(--glow-primary), 0 0 40px color-mix(in srgb, var(--glow-primary) 40%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 40px var(--glow-primary), 0 0 80px color-mix(in srgb, var(--glow-primary) 60%, transparent);
+  }
 }
 
 @keyframes bounce-in {
@@ -85,6 +108,11 @@ html, body {
   100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
 }
 
+@keyframes mic-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.7; }
+}
+
 .animate-float { animation: float 3s ease-in-out infinite; }
 .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
 .animate-bounce-in { animation: bounce-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
@@ -93,9 +121,10 @@ html, body {
 .animate-fade-in { animation: fade-in 0.4s ease-out forwards; }
 .animate-shake { animation: shake 0.4s ease-in-out; }
 .animate-spin-slow { animation: spin-slow 12s linear infinite; }
+.animate-mic-pulse { animation: mic-pulse 1.2s ease-in-out infinite; }
 
 .gradient-text {
-  background: linear-gradient(135deg, #FFB300, #FF6700, #DC143C);
+  background: linear-gradient(135deg, var(--color-accent), var(--color-secondary-from), var(--color-primary-from));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -108,11 +137,11 @@ html, body {
 .gradient-bg-card {
   background: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid var(--card-border);
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #DC143C, #8B0000);
+  background: linear-gradient(135deg, var(--color-primary-from), var(--color-primary-to));
   color: white;
   font-weight: 700;
   border-radius: 16px;
@@ -121,14 +150,14 @@ html, body {
   cursor: pointer;
   font-family: 'Poppins', sans-serif;
   font-size: 17px;
-  box-shadow: 0 6px 24px rgba(220,20,60,0.45);
+  box-shadow: 0 6px 24px var(--glow-primary);
   transition: transform 0.1s, box-shadow 0.1s;
   width: 100%;
 }
 
 .btn-primary:active {
   transform: scale(0.97);
-  box-shadow: 0 3px 12px rgba(220,20,60,0.3);
+  box-shadow: 0 3px 12px var(--glow-primary);
 }
 
 .btn-primary:disabled {
@@ -137,7 +166,7 @@ html, body {
 }
 
 .btn-saffron {
-  background: linear-gradient(135deg, #FF6700, #FFB300);
+  background: linear-gradient(135deg, var(--color-secondary-from), var(--color-secondary-to));
   color: white;
   font-weight: 700;
   border-radius: 16px;
@@ -172,11 +201,11 @@ html, body {
 }
 
 .pattern-bg {
-  background-color: #0d0005;
+  background-color: var(--bg-base);
   background-image:
-    radial-gradient(circle at 20% 20%, rgba(220,20,60,0.12) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(255,103,0,0.08) 0%, transparent 50%),
-    radial-gradient(circle at 50% 50%, rgba(255,179,0,0.05) 0%, transparent 60%);
+    radial-gradient(circle at 20% 20%, var(--bg-radial-1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, var(--bg-radial-2) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, var(--bg-radial-3) 0%, transparent 60%);
 }
 
 .player-card {
@@ -192,8 +221,8 @@ html, body {
 }
 
 .player-card.voted {
-  border-color: rgba(220,20,60,0.6);
-  background: linear-gradient(135deg, rgba(220,20,60,0.15) 0%, rgba(220,20,60,0.05) 100%);
+  border-color: var(--color-primary-from);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary-from) 15%, transparent) 0%, color-mix(in srgb, var(--color-primary-from) 5%, transparent) 100%);
 }
 
 .timer-ring {
@@ -218,7 +247,7 @@ input[type="text"], input[type="number"] {
 }
 
 input[type="text"]:focus, input[type="number"]:focus {
-  border-color: rgba(220,20,60,0.6);
+  border-color: var(--color-primary-from);
 }
 
 input[type="text"]::placeholder {
@@ -237,7 +266,7 @@ input[type="text"]::placeholder {
 }
 
 .toggle-switch.on {
-  background: linear-gradient(135deg, #DC143C, #FF6700);
+  background: linear-gradient(135deg, var(--color-primary-from), var(--color-secondary-from));
 }
 
 .toggle-switch::after {
@@ -269,10 +298,10 @@ input[type="text"]::placeholder {
 }
 
 .category-chip.selected {
-  background: linear-gradient(135deg, #DC143C, #FF6700);
+  background: linear-gradient(135deg, var(--color-primary-from), var(--color-secondary-from));
   color: white;
   border-color: transparent;
-  box-shadow: 0 4px 16px rgba(220,20,60,0.4);
+  box-shadow: 0 4px 16px var(--glow-primary);
 }
 
 .category-chip.unselected {
